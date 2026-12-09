@@ -1,0 +1,47 @@
+@host = http://localhost:8080
+
+### Cadastrar categoria
+POST {{host}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Equipamentos",
+  "descricao": "Problemas relacionados a computadores e periféricos"
+}
+
+### Listar categorias
+GET {{host}}/categorias
+
+### Cadastrar chamado
+POST {{host}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "O computador do laboratório não apresenta sinal de energia",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "categoriaId": 1
+}
+
+### Listar chamados
+GET {{host}}/chamados
+
+### Buscar chamado
+GET {{host}}/chamados/1
+
+### Atualizar chamado
+PUT {{host}}/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Foi identificado um problema na fonte de alimentação",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "status": "EM_ATENDIMENTO",
+  "categoriaId": 1
+}
+
+### Excluir chamado
+DELETE {{host}}/chamados/1
